@@ -1,0 +1,42 @@
+{
+  "app": {
+    "name": "NiveshLens",
+    "tagline": "Evidence-based research for Indian stocks and IPOs",
+    "phase": "Phase 1: foundation build. No market data or forecasts are available yet."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी"
+  },
+  "status": {
+    "title": "Backend status",
+    "checking": "Checking the API…",
+    "connected": "API connected",
+    "unreachable": "API unreachable. Start the backend (see README).",
+    "version": "Version {{version}}",
+    "environment": "Environment: {{environment}}",
+    "checkedAt": "Checked {{time}}"
+  },
+  "modules": {
+    "title": "Planned modules",
+    "unavailable": "Not yet available",
+    "market": {
+      "name": "Market forecasts",
+      "description": "Calibrated direction probabilities for NIFTY 50, SENSEX and a configurable stock universe."
+    },
+    "news": {
+      "name": "Verified news",
+      "description": "Source-linked news and official announcements with time-aware sentiment."
+    },
+    "ipo": {
+      "name": "IPO intelligence",
+      "description": "Separate pre-listing, early-listing and long-term analysis with sell-or-hold scenarios."
+    },
+    "performance": {
+      "name": "Model performance",
+      "description": "Chronological evaluation and backtests compared with baselines."
+    }
+  },
+  "disclaimer": "NiveshLens provides research estimates, not investment advice. Forecasts are uncertain, can be wrong, and are shown as unavailable when data or models are not reliable."
+}
