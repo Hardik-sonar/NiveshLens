@@ -1,0 +1,47 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+
+# Data, datasets and model artifacts (never commit)
+data/*
+!data/.gitkeep
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+*.parquet
+*.pkl
+*.joblib
+*.onnx
+mlruns/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
