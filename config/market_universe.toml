@@ -1,0 +1,245 @@
+# Instrument universe for daily market data ingestion (Phase 2 prototype).
+#
+# Selection rule: current NIFTY 50 constituents ranked by index weight, taking at most
+# `max_per_sector` stocks from any one sector, until `target_size` stocks are selected.
+# Plus the NIFTY 50 and SENSEX indices.
+#
+# Re-verify after every NIFTY 50 rebalance (semi-annual; cut-off dates 31 Jan and 31 Jul).
+
+[selection]
+rule = "Top current NIFTY 50 constituents by index weight, max 4 per sector"
+target_size = 20
+max_per_sector = 4
+verified_on = 2026-10-29
+membership_source = "NSE ind_nifty50list.csv (nsearchives.nseindia.com/content/indices/ind_nifty50list.csv), downloaded 2026-10-29"
+weights_source = "NSE Indices NIFTY 50 factsheet 2026-09-30 (top 10); Taurus Nifty 50 Index Fund constituent list as on 2026-08-19 (full list, secondary source)"
+skipped_for_sector_cap = ["BAJFINANCE", "KOTAKBANK", "SHRIRAMFIN"]
+reserves = ["HCLTECH", "ULTRACEMCO"]
+notes = "Ranks 18-20 (TATASTEEL 1.38, HINDALCO 1.37, BEL 1.33) are close to the reserves (1.27, 1.23)."
+
+[defaults]
+history_start = 2010-01-01
+interval = "1d"
+
+# weight_pct: index weight used for ranking (2026-08-19 list). Informational only.
+# active_from: first trading date on the exchange, only where it is after history_start.
+
+[[instruments]]
+symbol = "NIFTY50"
+exchange = "NSE"
+type = "index"
+name = "NIFTY 50"
+yahoo = "^NSEI"
+
+[[instruments]]
+symbol = "SENSEX"
+exchange = "BSE"
+type = "index"
+name = "S&P BSE SENSEX"
+yahoo = "^BSESN"
+
+[[instruments]]
+symbol = "HDFCBANK"
+exchange = "NSE"
+type = "equity"
+name = "HDFC Bank Ltd."
+sector = "Financial Services"
+isin = "INE040A01034"
+weight_pct = 10.01
+yahoo = "HDFCBANK.NS"
+
+[[instruments]]
+symbol = "ICICIBANK"
+exchange = "NSE"
+type = "equity"
+name = "ICICI Bank Ltd."
+sector = "Financial Services"
+isin = "INE090A01021"
+weight_pct = 9.11
+yahoo = "ICICIBANK.NS"
+
+[[instruments]]
+symbol = "RELIANCE"
+exchange = "NSE"
+type = "equity"
+name = "Reliance Industries Ltd."
+sector = "Oil Gas & Consumable Fuels"
+isin = "INE002A01018"
+weight_pct = 8.04
+yahoo = "RELIANCE.NS"
+
+[[instruments]]
+symbol = "BHARTIARTL"
+exchange = "NSE"
+type = "equity"
+name = "Bharti Airtel Ltd."
+sector = "Telecommunication"
+isin = "INE397D01024"
+weight_pct = 5.30
+yahoo = "BHARTIARTL.NS"
+
+[[instruments]]
+symbol = "LT"
+exchange = "NSE"
+type = "equity"
+name = "Larsen & Toubro Ltd."
+sector = "Construction"
+isin = "INE018A01030"
+weight_pct = 4.29
+yahoo = "LT.NS"
+
+[[instruments]]
+symbol = "SBIN"
+exchange = "NSE"
+type = "equity"
+name = "State Bank of India"
+sector = "Financial Services"
+isin = "INE062A01020"
+weight_pct = 3.93
+yahoo = "SBIN.NS"
+
+[[instruments]]
+symbol = "INFY"
+exchange = "NSE"
+type = "equity"
+name = "Infosys Ltd."
+sector = "Information Technology"
+isin = "INE009A01021"
+weight_pct = 3.56
+yahoo = "INFY.NS"
+
+[[instruments]]
+symbol = "AXISBANK"
+exchange = "NSE"
+type = "equity"
+name = "Axis Bank Ltd."
+sector = "Financial Services"
+isin = "INE238A01034"
+weight_pct = 3.22
+yahoo = "AXISBANK.NS"
+
+[[instruments]]
+symbol = "M&M"
+exchange = "NSE"
+type = "equity"
+name = "Mahindra & Mahindra Ltd."
+sector = "Automobile and Auto Components"
+isin = "INE101A01026"
+weight_pct = 2.77
+yahoo = "M&M.NS"
+
+[[instruments]]
+symbol = "ITC"
+exchange = "NSE"
+type = "equity"
+name = "ITC Ltd."
+sector = "Fast Moving Consumer Goods"
+isin = "INE154A01025"
+weight_pct = 2.34
+yahoo = "ITC.NS"
+
+[[instruments]]
+symbol = "TCS"
+exchange = "NSE"
+type = "equity"
+name = "Tata Consultancy Services Ltd."
+sector = "Information Technology"
+isin = "INE467B01029"
+weight_pct = 2.12
+yahoo = "TCS.NS"
+
+[[instruments]]
+symbol = "ETERNAL"
+exchange = "NSE"
+type = "equity"
+name = "Eternal Ltd. (formerly Zomato Ltd.)"
+sector = "Consumer Services"
+isin = "INE758T01015"
+weight_pct = 2.10
+yahoo = "ETERNAL.NS"
+# Listing date: BSE notice "Effective from Friday, July 23, 2021, the equity shares of Zomato
+# Limited shall be listed and admitted to dealings on the Exchange" (BSE corporate filing
+# 118201d7-8a4d-4bbb-bf87-669d8f854ee3; NSE listing circular CML49010). Text quoted via web
+# search on 2026-11-04; both originals blocked automated access, so not read directly.
+# Matches the first Yahoo bar (2021-07-23).
+active_from = 2021-07-23
+
+[[instruments]]
+symbol = "TITAN"
+exchange = "NSE"
+type = "equity"
+name = "Titan Company Ltd."
+sector = "Consumer Durables"
+isin = "INE280A01028"
+weight_pct = 1.90
+yahoo = "TITAN.NS"
+
+[[instruments]]
+symbol = "SUNPHARMA"
+exchange = "NSE"
+type = "equity"
+name = "Sun Pharmaceutical Industries Ltd."
+sector = "Healthcare"
+isin = "INE044A01036"
+weight_pct = 1.83
+yahoo = "SUNPHARMA.NS"
+
+[[instruments]]
+symbol = "HINDUNILVR"
+exchange = "NSE"
+type = "equity"
+name = "Hindustan Unilever Ltd."
+sector = "Fast Moving Consumer Goods"
+isin = "INE030A01027"
+weight_pct = 1.63
+yahoo = "HINDUNILVR.NS"
+
+[[instruments]]
+symbol = "MARUTI"
+exchange = "NSE"
+type = "equity"
+name = "Maruti Suzuki India Ltd."
+sector = "Automobile and Auto Components"
+isin = "INE585B01010"
+weight_pct = 1.62
+yahoo = "MARUTI.NS"
+
+[[instruments]]
+symbol = "NTPC"
+exchange = "NSE"
+type = "equity"
+name = "NTPC Ltd."
+sector = "Power"
+isin = "INE733E01010"
+weight_pct = 1.45
+yahoo = "NTPC.NS"
+
+[[instruments]]
+symbol = "TATASTEEL"
+exchange = "NSE"
+type = "equity"
+name = "Tata Steel Ltd."
+sector = "Metals & Mining"
+isin = "INE081A01020"
+weight_pct = 1.38
+yahoo = "TATASTEEL.NS"
+
+[[instruments]]
+symbol = "HINDALCO"
+exchange = "NSE"
+type = "equity"
+name = "Hindalco Industries Ltd."
+sector = "Metals & Mining"
+isin = "INE038A01020"
+weight_pct = 1.37
+yahoo = "HINDALCO.NS"
+
+[[instruments]]
+symbol = "BEL"
+exchange = "NSE"
+type = "equity"
+name = "Bharat Electronics Ltd."
+sector = "Capital Goods"
+isin = "INE263A01024"
+weight_pct = 1.33
+yahoo = "BEL.NS"
