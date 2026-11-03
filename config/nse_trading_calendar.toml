@@ -1,0 +1,50 @@
+# NSE capital-market trading calendar.
+#
+# Each year is listed only when its holiday list comes from an official NSE source (a trading
+# holiday circular, plus any later circulars that add or remove holidays). Do not add dates from
+# memory or from third-party summaries.
+#
+# Years that are not listed are "calendar unknown": the pipeline then only knows that weekends
+# are closed, and checks missing sessions against the sessions the NIFTY 50 index actually traded.
+#
+# Format (example, not real data):
+#
+# [years.2099]
+# source = "NSE circular NSE/CMTR/00000 dated 2098-12-01; NSE/CMTR/00001 dated 2099-01-10"
+# holidays = [
+#   { date = 2099-01-26, name = "Republic Day" },
+# ]
+# # Sessions held on a weekend or holiday, e.g. Muhurat trading on Diwali.
+# special_sessions = [
+#   { date = 2099-11-01, name = "Muhurat trading" },
+# ]
+
+[years.2026]
+source = "NSE circular NSE/CMTR/71775 dated 2025-12-12 (Trading holidays for the calendar year 2026), supplied by the project owner as PDF on 2026-11-04"
+# INCOMPLETE until later circulars are added: NSE circular NSE/CMTR/72260 dated 2026-01-12 is
+# reported to add a trading holiday on 2026-01-15 (municipal elections). The PDF has not been
+# read, so that date is NOT listed below. Add it from the official PDF.
+holidays = [
+  { date = 2026-01-26, name = "Republic Day" },
+  { date = 2026-03-03, name = "Holi" },
+  { date = 2026-03-26, name = "Shri Ram Navami" },
+  { date = 2026-03-31, name = "Shri Mahavir Jayanti" },
+  { date = 2026-04-03, name = "Good Friday" },
+  { date = 2026-04-14, name = "Dr. Baba Saheb Ambedkar Jayanti" },
+  { date = 2026-05-01, name = "Maharashtra Day" },
+  { date = 2026-05-28, name = "Bakri Id" },
+  { date = 2026-06-26, name = "Muharram" },
+  { date = 2026-09-14, name = "Ganesh Chaturthi" },
+  { date = 2026-10-02, name = "Mahatma Gandhi Jayanti" },
+  { date = 2026-10-20, name = "Dussehra" },
+  { date = 2026-11-10, name = "Diwali-Balipratipada" },
+  { date = 2026-11-24, name = "Prakash Gurpurb Sri Guru Nanak Dev" },
+  { date = 2026-12-25, name = "Christmas" },
+  # Holidays that fall on a Saturday/Sunday (page 2 of the circular).
+  { date = 2026-02-15, name = "Mahashivratri (Sunday)" },
+  { date = 2026-03-21, name = "Id-Ul-Fitr (Saturday)" },
+  { date = 2026-08-15, name = "Independence Day (Saturday)" },
+]
+special_sessions = [
+  { date = 2026-11-08, name = "Muhurat trading (Diwali Laxmi Pujan, Sunday); timings to be notified by NSE" },
+]
