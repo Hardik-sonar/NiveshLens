@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     # JSON list in the environment, e.g. CORS_ORIGINS=["http://localhost:5173"]
     cors_origins: list[str] = ["http://localhost:5173"]
 
+    # Local datasets and raw provider snapshots (git-ignored).
+    data_dir: Path = REPO_ROOT / "data"
+
 
 @lru_cache
 def get_settings() -> Settings:

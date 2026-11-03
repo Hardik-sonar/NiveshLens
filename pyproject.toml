@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Data pipelines and ML code that live at the repository root (see docs/architecture.md).
+# Installed editable into the backend venv, after the backend itself:
+#   cd backend; pip install -e ".[dev]"; cd ..; pip install -e .
+# The backend package (``app``) is a runtime requirement but is not declared here, because it is
+# not published to an index and pip would try to download it.
+[project]
+name = "niveshlens-pipelines"
+version = "0.1.0"
+description = "NiveshLens data pipelines and ML (research estimates, not investment advice)."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    # <3: on this Windows machine Smart App Control blocks a pandas 3.1.0 DLL (2026-10-29).
+    "pandas>=2.2,<3",
+    "pyarrow>=17.0",
+    "yfinance>=0.2.54",
+]
+
+[tool.setuptools.packages.find]
+include = ["pipelines*", "ml*"]

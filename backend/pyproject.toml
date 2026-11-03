@@ -40,6 +40,10 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.isort]
+# pipelines/ and ml/ live at the repo root (root pyproject.toml) but are part of this project.
+known-first-party = ["app", "pipelines", "ml"]
+
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI dependency injection uses Depends() in argument defaults.
 extend-immutable-calls = ["fastapi.Depends"]
