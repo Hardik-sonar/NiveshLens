@@ -27,14 +27,32 @@ Verified locally: `pytest` 14 passed; `ruff check` clean; frontend `npm test` 5 
 `npm run build` succeeded; `alembic upgrade head` applied `0001` on native PostgreSQL 16;
 `/health` and `/health/ready` return 200; the web page loads on port 5173.
 
+## Phase 2 decisions (market data, 2026-10-29)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Import path for `pipelines/`, `ml/` | Root `pyproject.toml` (`niveshlens-pipelines`) installed editable into `backend\.venv` after the backend | Approved by the project owner. Normal imports both ways; no `sys.path` changes. |
+| Data libraries | numpy, pandas `<3`, pyarrow, yfinance | Approved. pandas 3.1.0 is blocked by Windows Smart App Control on the dev machine. |
+| ORM models | `backend/app/db/models/`, imported by `migrations/env.py` | One `Base.metadata` for the API and pipelines. |
+| Provider boundary | `MarketDataProvider` protocol in `pipelines/market_data/providers/base.py`; yfinance is one adapter | Source can be swapped; retries live outside adapters. |
+| History | Append-only `market_bars` with `revision`, `is_current`, `content_hash`; partial unique index allows one current row per session | Never overwrite revised history; re-ingestion is idempotent. |
+| Prices | Yahoo split-adjusted OHLC only; no dividend-adjusted close in `market_bars` | Dividend adjustment rewrites all history on every dividend (see `docs/data_sources.md`). |
+| Invalid rows | Stored in `quarantined_bars` with raw values and reason codes, once per distinct raw row (`raw_hash`), with first/last-seen run and `seen_count` (migration 0003, approved 2026-11-04) | Never dropped or corrected; reports separate new from already-known rejections. |
+| Resolving quarantine | `status`: `open` → `released` (passes after a rule/calendar change; stored as a bar by `revalidate-quarantine`) or `superseded` (a valid bar for that session arrived). Rows still being sent invalid in the current run stay open. In-progress (intraday) rows are never released. | Audit trail is kept; a provider regression stays visible. |
+| Raw snapshots | Parquet under `data/raw/market_data/...` + `manifest.jsonl` with SHA-256 | Reproducibility; `data/` is git-ignored. |
+| Calendar | `config/nse_trading_calendar.toml`, official sources only (2026 from NSE/CMTR/71775) | No calendar dependency; see limitations in `docs/data_sources.md`. |
+| Missing-session reference | Consensus of instruments (≥ 2/3 of those trading, ≥ 3 instruments) in years without an official calendar; calendar conflicts reported in covered years | Detects gaps in the indices too; replaces "NIFTY 50 sessions" as the reference. |
+| Retraction | A stored bar the provider still sends unchanged but that fails a new rule is set `is_current = false` (kept) and the row is quarantined | Applied to 82 Yahoo placeholder bars (`no_trades_placeholder`). |
+| Universe | `config/market_universe.toml`: top NIFTY 50 by weight, max 4 per sector, plus NIFTY 50 and SENSEX | Approved by the project owner. |
+| Tests | Global fixture blocks non-local network connections | Spec: no live network in tests. |
+
+Deferred: `corporate_actions` table; official holiday lists; Muhurat/special sessions.
+
 ## Deviations from the spec's layout (to approve or revisit)
 
 - No root `Dockerfile` yet: the project owner uses a native PostgreSQL install, and the app has
   nothing to containerise yet.
 - `broker_adapters/base.py` is not created: no broker is selected, and the spec defers this.
-- `ml/` and `pipelines/` sit at the repo root while the only Python package config is
-  `backend/pyproject.toml`. Before Phase 2/3 imports them from the backend, decide whether to add a
-  root-level package config or install them as additional packages.
 - GitHub Actions CI is not set up yet (the spec lists it under tooling, not Phase 1).
 
 ## Request flow (current)

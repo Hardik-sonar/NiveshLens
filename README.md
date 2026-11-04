@@ -7,8 +7,9 @@ compared against baselines, and are shown as unavailable when data or models are
 The source of truth for scope and architecture is
 [`docs/NiveshLens_Project_Specification_and_Architecture.md`](docs/NiveshLens_Project_Specification_and_Architecture.md).
 
-**Current status: Phase 1 (foundation).** The API exposes health endpoints and the web app shows a
-bilingual landing page with a live backend status. There is no market data, forecasting or news yet.
+**Current status: Phase 2 (market data prototype).** The API exposes health endpoints and the web
+app shows a bilingual landing page with a live backend status. Daily market data can be ingested
+and validated from the command line. There is no forecasting, news or market UI yet.
 
 ## Stack
 
@@ -65,6 +66,13 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
+Then install the data pipelines package (repo root, same venv):
+
+```powershell
+cd ..
+pip install -e .
+```
+
 If PowerShell blocks the activation script, run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
@@ -82,29 +90,53 @@ npm run dev
 
 Open <http://localhost:5173>. The dev server proxies `/health` and `/api` to the backend on port 8000.
 
+## Market data (Phase 2 prototype)
+
+Daily OHLCV for NIFTY 50, SENSEX and 20 NSE stocks from **yfinance, an unofficial source for
+prototype/learning use only** (see [`docs/data_sources.md`](docs/data_sources.md)). The universe
+is in `config/market_universe.toml`. Run from the repo root with the venv active:
+
+```powershell
+python -m pipelines.market_data list-universe
+python -m pipelines.market_data verify-universe            # symbols still resolve? (no writes)
+python -m pipelines.market_data ingest --dry-run           # fetch + validate, write nothing
+python -m pipelines.market_data ingest                     # 2010-01-01 to today
+python -m pipelines.market_data ingest --symbols NIFTY50 RELIANCE --start 2026-01-01
+python -m pipelines.market_data revalidate-quarantine --dry-run   # after a calendar change
+python -m pipelines.market_data revalidate-quarantine
+```
+
+Re-running is safe: unchanged bars are skipped, changed bars become new revisions. Invalid
+rows go to `quarantined_bars` once (later runs count them as "already known"). After adding
+official holidays or special sessions to `config/nse_trading_calendar.toml`, run
+`revalidate-quarantine` to store rows that now pass. Raw responses are saved under
+`data/raw/market_data/`.
+
 ## Tests and checks
 
 ```powershell
 # Backend (from backend\, venv active). Tests live in tests\ at the repo root.
 pytest
-ruff check . ..\tests ..\migrations   # tests and migrations live outside backend\
+ruff check . ..\tests ..\migrations ..\pipelines ..\ml   # code outside backend\ too
 
 # Frontend (from frontend\)
 npm test
 npm run build      # type-checks, then builds
 ```
 
-Backend tests do not need PostgreSQL (migration and readiness tests use SQLite or fakes). Verify
-PostgreSQL itself with `alembic upgrade head` and `GET /health/ready`.
+Backend tests do not need PostgreSQL or the internet: migration, ingestion and readiness tests
+use SQLite and fakes, and any non-local network connection fails the test. Verify PostgreSQL
+itself with `alembic upgrade head` and `GET /health/ready`.
 
 ## Repository layout
 
 ```
 backend/    FastAPI app (app/api, core, db, schemas, services), pyproject.toml, alembic.ini
 frontend/   React + TypeScript app (src/app, pages, components, features, services, i18n)
+config/     Instrument universe and NSE trading calendar (TOML)
 migrations/ Alembic environment and revisions
 ml/         features, labels, training, evaluation, inference, sentiment, ipo, artifacts (later phases)
-pipelines/  market_data, news, fundamentals, ipo (later phases)
+pipelines/  market_data (Phase 2); news, fundamentals, ipo (later phases)
 broker_adapters/  Reserved; read-only broker support is a later phase (see its README)
 tests/      unit, integration, api, ml, security
 docs/       architecture, data sources, model card, public-launch checklist
