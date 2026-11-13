@@ -2,7 +2,7 @@
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-# Data pipelines and ML code that live at the repository root (see docs/architecture.md).
+# Data pipelines and ML code that live at the repository root.
 # Installed editable into the backend venv, after the backend itself:
 #   cd backend; pip install -e ".[dev]"; cd ..; pip install -e .
 # The backend package (``app``) is a runtime requirement but is not declared here, because it is

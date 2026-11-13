@@ -28,7 +28,7 @@ dev = [
 include = ["app*"]
 
 [tool.pytest.ini_options]
-# Tests live in the repository-level tests/ directory (see docs/architecture.md).
+# Tests live in the repository-level tests/ directory.
 testpaths = ["../tests"]
 pythonpath = ["."]
 addopts = "-ra"

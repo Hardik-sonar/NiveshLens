@@ -4,9 +4,6 @@ Research platform for Indian markets (NSE/BSE): market forecasts, verified news 
 NiveshLens produces **research estimates, not investment advice**. Forecasts are uncertain, must be
 compared against baselines, and are shown as unavailable when data or models are not reliable.
 
-The source of truth for scope and architecture is
-[`docs/NiveshLens_Project_Specification_and_Architecture.md`](docs/NiveshLens_Project_Specification_and_Architecture.md).
-
 **Current status: Phase 2 (market data prototype).** The API exposes health endpoints and the web
 app shows a bilingual landing page with a live backend status. Daily market data can be ingested
 and validated from the command line. There is no forecasting, news or market UI yet.
@@ -18,7 +15,7 @@ SQLAlchemy + Alembic · PostgreSQL · pytest · Vitest + React Testing Library.
 
 ## Prerequisites (Windows)
 
-Python 3.11–3.13, Node.js 20+, Git, PostgreSQL 15+ (native install; Docker is optional).
+Python 3.11–3.13, Node.js 20+, Git, PostgreSQL 15+ (native install).
 
 Verified on Windows 11 with Python 3.13.15, Node 26.12, npm 11.20, PostgreSQL 16.
 
@@ -52,8 +49,7 @@ CREATE DATABASE niveshlens OWNER niveshlens;
 \q
 ```
 
-Use the same password in `DATABASE_URL`. (Optional: `docker compose up -d db` starts PostgreSQL in
-Docker instead; see `compose.yaml`.)
+Use the same password in `DATABASE_URL`.
 
 ### 3. Backend
 
