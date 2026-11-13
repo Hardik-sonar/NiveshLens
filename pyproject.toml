@@ -17,6 +17,7 @@ dependencies = [
     # <3: on this Windows machine Smart App Control blocks a pandas 3.1.0 DLL (2026-10-29).
     "pandas>=2.2,<3",
     "pyarrow>=17.0",
+    "scikit-learn>=1.5",
     "yfinance>=0.2.54",
 ]
 

@@ -1,0 +1,33 @@
+# Phase 3: labels, chronological splits and baseline evaluation.
+#
+# These values were fixed on 2026-11-04, BEFORE any labels or results were computed, and must
+# not be tuned on evaluation results. Changing them later requires a new, documented version.
+
+version = "labels-v1"
+
+# Primary targets (chosen by the project owner): index series avoid survivorship bias.
+targets = ["NIFTY50", "SENSEX"]
+
+# Forecast horizons in trading sessions: next session, ~1 week, ~1 month.
+horizons = [1, 5, 20]
+
+[labels]
+# Direction label for horizon h at session t, using log returns r(t, h) = ln(C[t+h] / C[t]):
+#   up      if r >  k * sigma_t * sqrt(h)
+#   down    if r < -k * sigma_t * sqrt(h)
+#   neutral otherwise
+# sigma_t = std of daily log returns over the trailing `vol_window` sessions ending at t
+# (known at the close of t). k = 0.5 is set a priori: for normally distributed returns it gives
+# about 38% neutral and 31% each for up and down; it is NOT chosen by looking at the data.
+k = 0.5
+vol_window = 20
+vol_min_periods = 15
+
+[splits]
+# Everything from test_start onward is the held-out TEST period. Phase 3 does not load,
+# label or evaluate it; it is reserved for the final evaluation of chosen models.
+test_start = 2024-01-01
+# Walk-forward (expanding window) evaluation: one fold per calendar year from
+# first_eval_year to the year before test_start. Training data ends before each fold;
+# samples whose label window crosses a boundary are purged.
+first_eval_year = 2016
