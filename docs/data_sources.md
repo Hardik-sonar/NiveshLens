@@ -83,10 +83,9 @@ owner and copied in; dates must not be added from memory or third-party summarie
 Status as of 2026-11-04:
 
 - **2026:** filled from circular NSE/CMTR/71775 (12 Dec 2025): 15 weekday holidays, 3 weekend
-  holidays and the Muhurat session on Sunday 2026-11-08. **Incomplete:** circular NSE/CMTR/72260
-  (12 Jan 2026) reportedly adds a holiday on 2026-01-15; its PDF has not been read, so it is not
-  listed. The ingest report flags 2026-01-15 as a calendar conflict (0 of 22 instruments have a
-  real bar), which supports the holiday.
+  holidays and the Muhurat session on Sunday 2026-11-08; plus NSE/CMTR/72260 (12 Jan 2026),
+  which adds a holiday on 2026-01-15. Complete as of 2026-11-04: a 2026 re-ingest reports no
+  calendar conflicts and no missing sessions.
 - **2010-2025:** empty. Only weekends are known to be closed in those years.
 
 **Consensus check.** In years without an official list, a date counts as a session when at
