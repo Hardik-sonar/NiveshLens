@@ -108,6 +108,16 @@ official holidays or special sessions to `config/nse_trading_calendar.toml`, run
 `revalidate-quarantine` to store rows that now pass. Raw responses are saved under
 `data/raw/market_data/`.
 
+## Baseline evaluation (Phase 3)
+
+Labels, chronological walk-forward splits and naive baselines for the NIFTY 50 and SENSEX
+indices. Settings (label rule, horizons, test-period start) are fixed in
+`config/ml_evaluation.toml`. Data from the held-out test period (2024 onward) is never loaded.
+
+```powershell
+python -m ml.evaluation baseline-report    # writes data\reports\baseline_report_<time>.md/.json
+```
+
 ## Tests and checks
 
 ```powershell
